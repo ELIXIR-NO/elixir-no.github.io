@@ -5,13 +5,13 @@ title: "ELIXIR Norway at BioHackathon Europe 2026"
 date: "November 30, 2026"
 cover:
     source: ./team.jpg
-summary: "Five people from ELIXIR Norway spent a week hacking at BioHackathon Europe 2026 near Barcelona, on workflow and ontology annotations for community websites, a biodiversity resource catalogue, AI agents in secure processing environments and remote job execution in Omnipy."
+summary: "Six people from ELIXIR Norway took part in BioHackathon Europe 2026 near Barcelona, five on site and one online, working on workflow and ontology annotations for community websites, a biodiversity resource catalogue, AI agents in secure processing environments, multi-omics data submission and remote job execution in Omnipy."
 tags: [biohackathon, edam, fair-data, sensitive-data]
 ---
 
 [BioHackathon Europe 2026](https://biohackathon-europe.org/) took place from 9 to 13 November at Campus Belloch, outside Barcelona. Over five days, participants from across Europe worked on [31 projects](https://biohackathon-europe.org/projects/2026), from the opening flash presentations on Monday to the final project presentations on Friday, with a poster session in the middle of the week.
 
-ELIXIR Norway sent five people: Federico Bianchini and Sveinung Gundersen from the University of Oslo, Joshua Baskaran from UiT The Arctic University of Norway, and Matúš Kalaš and Yasin Miran from the University of Bergen. Three of them co-led projects. In the photo at the top, Sveinung and Joshua stand in front, with Matúš, Federico and Yasin behind them, from left.
+ELIXIR Norway sent five people: Federico Bianchini and Sveinung Gundersen from the University of Oslo, Joshua Baskaran from UiT The Arctic University of Norway, and Matúš Kalaš and Yasin Miran from the University of Bergen. Pedram Keyvani, also from the University of Bergen, joined a project online. Three of the team in Barcelona co-led projects. In the photo at the top, Sveinung and Joshua stand in front, with Matúš, Federico and Yasin behind them, from left.
 
 ## Workflows and EDAM terms on community websites
 
@@ -36,6 +36,10 @@ Yasin joined project 24, *Evaluating and Securing AI-Assisted Workflows for Sens
 The team built [SPE Range](https://sperange.bihealth.org/), a practice environment with synthetic data, hidden canary tokens and an agent to attack, plus a catalogue of threats. By Friday it held 18 threat models, two mitigation templates and the record of 172 chat sessions with the agent. Yasin worked on the harness that runs ordinary analysis tasks alongside attacks and checks automatically whether any canary leaked. The project will publish the dataset, guardrails and guidelines for using AI in secure processing environments, work that matters to how ELIXIR Norway runs [FEGA Norway](https://ega.elixir.no/) and supports sensitive data.
 
 ![Members of project 24 at the poster session; Yasin Miran is on the left.](./project-24-team.jpg)
+
+## Submitting multi-omics data in one go with MARS
+
+Pedram joined project 2 online, *Enhancing AI-readiness of multi-modal data submission: a reference workflow*, led by Flora D'Anna, April Shen and Dipayan Gupta. [MARS](https://github.com/elixir-europe/MARS) lets researchers describe related datasets from different omics once, in ISA-JSON, and submit them to several repositories in one process, so the deposited records stay linked to each other. By the end of the week the project had a stable version of the MARS specification and validator, three test datasets, documentation for new adopters and an API specification for bringing new repositories on board, with MetaboLights and EVA support on the way and a preprint nearly ready. Pedram, who has worked on MARS since 2023, made the services that build submission receipts stateless, both in the shared library and in the ENA and BioSamples adapters.
 
 ## Running Omnipy jobs on remote compute
 

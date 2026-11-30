@@ -50,8 +50,10 @@ export function classifyHttpCode(code: number): { status: Status; detail: string
 
 function isServerResult(value: unknown): value is ServerResult {
     if (typeof value !== 'object' || value === null) return false;
-    const { status, latency } = value as Record<string, unknown>;
-    return (status === null || Number.isInteger(status)) && typeof latency === 'number';
+    const { status, error, latency } = value as Record<string, unknown>;
+    return (status === null || Number.isInteger(status))
+        && typeof latency === 'number'
+        && (error === undefined || (typeof error === 'string' && Object.hasOwn(errorDetail, error)));
 }
 
 // Entries that don't have the expected shape are dropped, so those services
@@ -76,7 +78,7 @@ export function fromServerResult(result: ServerResult): ProbeResult {
         status: 'down',
         httpStatus: null,
         latency: result.latency,
-        detail: (result.error && errorDetail[result.error]) || 'Connection failed',
+        detail: result.error ? errorDetail[result.error] : 'Connection failed',
     };
 }
 

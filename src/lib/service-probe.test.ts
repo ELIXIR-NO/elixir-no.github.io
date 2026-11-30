@@ -42,7 +42,7 @@ describe('fromServerResult', () => {
         });
     });
 
-    it('falls back to a generic detail for an unknown error', () => {
+    it('falls back to a generic detail when no error is given', () => {
         expect(fromServerResult({ status: null, latency: 3 }).detail).toBe('Connection failed');
     });
 });
@@ -55,7 +55,12 @@ describe('parseStatusRound', () => {
     it('drops malformed entries and keeps the rest', () => {
         const parsed = parseStatusRound({
             checkedAt: round.checkedAt,
-            services: { ...round.services, broken: { status: '200', latency: 1 }, nolatency: { status: 200 } },
+            services: {
+                ...round.services,
+                broken: { status: '200', latency: 1 },
+                nolatency: { status: 200 },
+                unknownerror: { status: null, error: 'constructor', latency: 1 },
+            },
         });
         expect(Object.keys(parsed!.services).sort()).toEqual(['galaxy', 'portal']);
     });

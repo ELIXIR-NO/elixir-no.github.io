@@ -49,6 +49,7 @@ export default function ServiceStatusSummary({ services, href }: { services: Ser
     // markup (no hydration mismatch) and is the no-JS fallback.
     const [hydrated, setHydrated] = useState(false);
     const cancelledRef = useRef(false);
+    const refreshRef = useRef(0);
 
     const checkAll = useCallback(async () => {
         setStatuses(prev => {
@@ -56,10 +57,12 @@ export default function ServiceStatusSummary({ services, href }: { services: Ser
             services.forEach(s => next.set(s.slug, 'checking'));
             return next;
         });
+        const refresh = ++refreshRef.current;
         const round = fetchStatusRound();
         for (const service of services) {
             probe(service, round).then(result => {
-                if (cancelledRef.current) return;
+                // A slow browser fallback from an earlier refresh must not overwrite a newer result.
+                if (cancelledRef.current || refresh !== refreshRef.current) return;
                 setStatuses(prev => {
                     const next = new Map(prev);
                     next.set(service.slug, result.status);

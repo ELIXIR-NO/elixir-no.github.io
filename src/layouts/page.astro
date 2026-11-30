@@ -394,7 +394,7 @@ const jsonLd = contentType === 'news' ? JSON.stringify({
                                         "Cover image"
                                     }
                                     class="w-full rounded-photo border border-rule"
-                                    loading="lazy"
+                                    fetchpriority="high"
                                 />
                                 {finalCover.caption && (
                                     <figcaption class="text-sm text-muted mt-3 text-center">

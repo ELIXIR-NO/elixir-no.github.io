@@ -74,10 +74,10 @@ export const Figure: React.FC<React.HTMLAttributes<HTMLElement>> = ({ children, 
 // noinspection HtmlRequiredAltAttribute
 export const Img: React.FC<React.ImgHTMLAttributes<HTMLImageElement>> = (props) => (
     !props.title
-        ? <img {...props} className="w-full h-auto rounded-photo mx-auto my-6"/>
+        ? <img loading="lazy" decoding="async" {...props} className="w-full h-auto rounded-photo mx-auto my-6"/>
         : (
             <figure className="w-full mx-auto">
-                <img {...props} className="w-full h-auto rounded-photo mx-auto my-6"/>
+                <img loading="lazy" decoding="async" {...props} className="w-full h-auto rounded-photo mx-auto my-6"/>
                 <figcaption className="text-muted text-sm text-center -mt-3 mb-6">{props.title}</figcaption>
             </figure>
         )

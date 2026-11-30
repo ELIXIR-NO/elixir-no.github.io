@@ -1,0 +1,48 @@
+---
+layout: "../../../../layouts/page.astro"
+variant: "article"
+title: "ELIXIR Norway at BioHackathon Europe 2026"
+date: "November 30, 2026"
+cover:
+    source: ./team.jpg
+summary: "Five people from ELIXIR Norway spent a week hacking at BioHackathon Europe 2026 near Barcelona, on workflow and ontology annotations for community websites, a biodiversity resource catalogue, AI agents in secure processing environments and remote job execution in Omnipy."
+tags: [biohackathon, edam, fair-data, sensitive-data]
+---
+
+[BioHackathon Europe 2026](https://biohackathon-europe.org/) took place from 9 to 13 November at Campus Belloch, outside Barcelona. Over five days, participants from across Europe worked on [31 projects](https://biohackathon-europe.org/projects/2026), from the opening flash presentations on Monday to the final project presentations on Friday, with a poster session in the middle of the week.
+
+ELIXIR Norway sent five people: Federico Bianchini and Sveinung Gundersen from the University of Oslo, Joshua Baskaran from UiT The Arctic University of Norway, and Matúš Kalaš and Yasin Miran from the University of Bergen. Three of them co-led projects. In the photo at the top, Sveinung and Joshua stand in front, with Matúš, Federico and Yasin behind them, from left.
+
+## Workflows and EDAM terms on community websites
+
+Federico and Joshua co-led project 10, *Enabling workflows and EDAM annotations to display in community website deployments*, with Johan Gustafsson. It builds on the ELIXIR Toolkit Theme, the website template from ELIXIR Belgium behind sites such as [RDMkit](https://rdmkit.elixir-europe.org/) and RSQkit. Pages built with the theme can already point to FAIRsharing and bio.tools entries, but workflows and ontology terms had no place in them.
+
+During the week the team extended the structured data each site publishes about itself. A page can now describe what it is about (FAIRsharing and bio.tools identifiers, TeSS training searches), which ontology terms apply to it, who it is written for, and who contributed what, using CRediT roles. They also built a pipeline that looks up every tool a site lists in [bio.tools](https://bio.tools/), collects its [EDAM](https://edamontology.org/) topics and operations, and writes them back as keywords. Search engines and registries can then find a site's resources by what they do. Pulling workflows in from [WorkflowHub](https://workflowhub.eu/) is next, along with a BioHackrXiv report.
+
+![Federico Bianchini presents project 10 at the poster session.](./project-10-poster.jpg)
+
+## A resource catalogue for the biodiversity community
+
+Matúš co-led project 30, *BiCoReCa (Biodiversity Community Resource Catalogue): Towards Centralised Curation and Integration*, with Clara Emery and Solenne Correard. Information about biodiversity tools, workflows, training and databases is spread over many registries. BiCoReCa gathers it into one catalogue, described with EDAM and cross-referenced with bio.tools, WorkflowHub, TeSS and OpenEBench, as part of the [Research Software Ecosystem](https://github.com/research-software-ecosystem).
+
+The team added resource catalogues from LifeWatch ERIC and PNDB and improved the scripts that generate a community catalogue. Filtering cut more than 43,000 tools in the ecosystem down to about 4,300 relevant to biodiversity, and close to 1,600 workflows down to 477. They also started a guide for other communities that want a catalogue of their own. Matúš is one of the core developers of EDAM, and the team identified about 70 new concepts the ontology needs to cover biodiversity well, a starting point for extending it.
+
+![From left: Clara Emery, a fellow participant and Matúš Kalaš with the BiCoReCa poster.](./project-30-bicoreca.jpg)
+
+## AI agents in secure processing environments
+
+Yasin joined project 24, *Evaluating and Securing AI-Assisted Workflows for Sensitive Data*, led by Landfried Kraatz, Fotis Psomopoulos and Theodoros Katzalis. Researchers increasingly let coding agents write their analysis workflows, and inside a secure processing environment, where sensitive data must not leave, that raises questions nobody had tested systematically.
+
+The team built [SPE Range](https://sperange.bihealth.org/), a practice environment with synthetic data, hidden canary tokens and an agent to attack, plus a catalogue of threats. By Friday it held 18 threat models, two mitigation templates and the record of 172 chat sessions with the agent. Yasin worked on the harness that runs ordinary analysis tasks alongside attacks and checks automatically whether any canary leaked. The project will publish the dataset, guardrails and guidelines for using AI in secure processing environments, work that matters to how ELIXIR Norway runs [FEGA Norway](https://ega.elixir.no/) and supports sensitive data.
+
+![Members of project 24 at the poster session; Yasin Miran is on the left.](./project-24-team.jpg)
+
+## Running Omnipy jobs on remote compute
+
+Sveinung spent the week on [Omnipy](https://github.com/fairtracks/omnipy), the Python library for data wrangling and workflows that he develops as part of FAIRtracks. He added a way to bundle Omnipy jobs so they can run on other machines, with results stored in S3, and started [an engine](https://github.com/fairtracks/omnipy-ga4gh-sdk) that sends those jobs to compute services through the GA4GH Task Execution Service (TES) standard.
+
+## Thanks
+
+The BioHackathon is organised by ELIXIR, and the week brought ideas, code and collaborations home to Norway. Thanks to the organisers, and to everyone who hacked with us.
+
+![All participants of BioHackathon Europe 2026.](./all-participants.jpg)

@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { CheckIcon, ExclamationTriangleIcon, InformationCircleIcon } from '@heroicons/react/24/outline';
-import { probe, type Status } from '../lib/service-probe';
+import { fetchStatusRound, probe, type Status } from '../lib/service-probe';
 
 type ServiceInfo = {
     title: string;
@@ -147,8 +147,9 @@ export default function ServiceStatus({ services }: { services: ServiceInfo[] })
             return next;
         });
 
+        const round = fetchStatusRound();
         for (const service of services) {
-            probe(service.website).then(result => {
+            probe(service, round).then(result => {
                 setStates(prev => {
                     const next = new Map(prev);
                     next.set(service.slug, {
@@ -161,7 +162,6 @@ export default function ServiceStatus({ services }: { services: ServiceInfo[] })
                     return next;
                 });
             });
-            await new Promise(r => setTimeout(r, 100));
         }
     }, [services]);
 
@@ -259,8 +259,9 @@ export default function ServiceStatus({ services }: { services: ServiceInfo[] })
             </div>
 
             <p className="text-xs text-muted">
-                Checks HTTP status codes when CORS allows, falls back to reachability probes otherwise.
-                Results reflect your network. Refreshes every 60 seconds.
+                A server in Norway checks each service every minute and records its HTTP status code.
+                If that server cannot be reached, your browser checks each service itself and can only tell whether it is reachable.
+                Refreshes every 60 seconds.
             </p>
         </div>
     );

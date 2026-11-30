@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
-import { probe, type Status } from '../lib/service-probe';
+import { fetchStatusRound, probe, type Status } from '../lib/service-probe';
 
 type ServiceInfo = {
     title: string;
@@ -24,10 +24,10 @@ const overallConfig: Record<Overall, { dot: string; ping: string | null }> = {
         dot: 'bg-emerald-600 dark:bg-emerald-400',
         ping: null,
     },
-    // Probes that only confirmed reachability (no-cors fallback when the proxy is
-    // unavailable) — reachable but HTTP status unverified. Mirrors the detailed
-    // status page's distinct "reachable" bucket so the pill never claims
-    // "operational" for unverified results.
+    // Probes that only confirmed reachability (the browser fallback when the
+    // status service has no result): reachable, HTTP status unverified. Mirrors
+    // the detailed status page's distinct "reachable" bucket so the pill never
+    // claims "operational" for unverified results.
     reachable: {
         dot: 'bg-sky-600 dark:bg-sky-400',
         ping: null,
@@ -56,8 +56,9 @@ export default function ServiceStatusSummary({ services, href }: { services: Ser
             services.forEach(s => next.set(s.slug, 'checking'));
             return next;
         });
+        const round = fetchStatusRound();
         for (const service of services) {
-            probe(service.website).then(result => {
+            probe(service, round).then(result => {
                 if (cancelledRef.current) return;
                 setStatuses(prev => {
                     const next = new Map(prev);
@@ -65,7 +66,6 @@ export default function ServiceStatusSummary({ services, href }: { services: Ser
                     return next;
                 });
             });
-            await new Promise(r => setTimeout(r, 100));
         }
     }, [services]);
 

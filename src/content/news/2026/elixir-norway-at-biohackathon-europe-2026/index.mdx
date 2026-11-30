@@ -43,12 +43,20 @@ Pedram joined project 2 online, *Enhancing AI-readiness of multi-modal data subm
 
 ![The project 2 poster: multi-modal ISA-JSON goes through the MARS brokering CLI to BioSamples, ENA, MetaboLights and other repositories, and comes back as ISA-JSON with linked accessions.](./project-2-mars-poster.webp)
 
-## Running Omnipy jobs on remote compute
+## Running Omnipy jobs on the ELIXIR TES network
 
-Sveinung spent the week on [Omnipy](https://github.com/fairtracks/omnipy), the Python library for data wrangling and workflows that he develops as part of FAIRtracks. He added a way to bundle Omnipy jobs so they can run on other machines, with results stored in S3, and started [an engine](https://github.com/fairtracks/omnipy-ga4gh-sdk) that sends those jobs to compute services through the GA4GH Task Execution Service (TES) standard.
+Sveinung joined project 27, *Expanding the ELIXIR TES Network with Life-Science Services*, led by Valentin Schneider-Lunitz, Alexander Kanitz and Pavel Nikonorov. Several ELIXIR nodes run compute services that take jobs through the GA4GH Task Execution Service (TES) standard, linked into one federated network, and the project set out to show that research services can run on it too: a request goes from the user through proTES to a node and the result comes back. Sveinung brought [Omnipy](https://github.com/fairtracks/omnipy), the Python library for data wrangling and workflows that he develops as part of FAIRtracks. He added a way to bundle Omnipy jobs so they can run on other machines, with results stored in S3, and wrote [a TES engine](https://github.com/fairtracks/omnipy-ga4gh-sdk/tree/tes-engine) that sends those jobs to TES servers such as Funnel, TESK or proTES.
+
+He also finished [Omnipy 0.24.0](https://github.com/fairtracks/omnipy/releases/tag/omnipy_v0.24.0) during the week, a release aimed at making Omnipy a good fit for AI agents. It ships skills that teach coding agents how to design, implement and review Omnipy dataflows, and the README now works as a runnable example of the code an agent should produce.
+
+![Members of project 27; Sveinung Gundersen is second from right in the front row.](./project-27-team.webp)
 
 ## Thanks
 
-The BioHackathon is organised by ELIXIR, and the week brought ideas, code and collaborations home to Norway. Thanks to the organisers, and to everyone who hacked with us.
+The BioHackathon is organised by ELIXIR, and the week brought ideas, code and collaborations home to Norway, along with some building of a less digital kind in the evenings.
+
+![Sveinung Gundersen, on the left, steadies a LEGO Eiffel Tower in the evening.](./lego-eiffel-tower.webp)
+
+Thanks to the organisers, and to everyone who hacked with us.
 
 ![Participants of BioHackathon Europe 2026: online on the left, with Pedram Keyvani in the second row, and on site in Barcelona on the right.](./participants-online-and-on-site.webp)

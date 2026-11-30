@@ -3,13 +3,13 @@ import { getCollection } from "astro:content";
 import Page from "../../layouts/page.astro";
 import ServiceStatus from "../../components/service-status";
 import { idToSlug, resolveContentAsset } from "../../lib/utils";
+import { statusServices } from "../../lib/status-services";
 
-const services = (await getCollection("services"))
-    .filter(s => s.data.website)
+const services = statusServices(await getCollection("services"))
     .sort((a, b) => a.data.title.localeCompare(b.data.title))
     .map(s => ({
         title: s.data.title,
-        website: s.data.website!,
+        website: s.data.website,
         logo: s.data.logo ? resolveContentAsset(`${s.collection}/${s.id}`, s.data.logo) : null,
         slug: idToSlug(s.id),
     }));
@@ -25,7 +25,7 @@ const services = (await getCollection("services"))
             Service status
         </h1>
         <p class="mt-6 text-base sm:text-lg leading-relaxed text-body max-w-2xl">
-            Live reachability checks for ELIXIR Norway services, run directly from your browser.
+            Reachability of ELIXIR Norway services, checked every minute from a server in Norway.
         </p>
     </div>
 

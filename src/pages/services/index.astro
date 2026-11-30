@@ -4,14 +4,14 @@ import Page from "../../layouts/page.astro";
 import ListingFilters from "../../components/listing-filters";
 import ServiceStatusSummary from "../../components/service-status-summary";
 import { slugToTitleCase, idToSlug, resolveContentAsset } from "../../lib/utils";
+import { statusServices } from "../../lib/status-services";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 const services = (await getCollection("services")).sort((a, b) => a.data.title.localeCompare(b.data.title));
 
-const statusServices = services
-    .filter(s => s.data.website)
-    .map(s => ({ title: s.data.title, website: s.data.website!, slug: idToSlug(s.id) }));
+const pillServices = statusServices(services)
+    .map(s => ({ title: s.data.title, website: s.data.website, slug: idToSlug(s.id) }));
 
 // Build tag list with counts
 const tagCounts = new Map<string, number>();
@@ -53,7 +53,7 @@ function domainOf(website?: string): string | null {
             ELIXIR Norway provides software tools, databases, storage and compute infrastructure
             to support life science researchers across Norway and internationally.
         </p>
-        <ServiceStatusSummary client:idle services={statusServices} href={`${BASE}/services/status`} />
+        <ServiceStatusSummary client:idle services={pillServices}href={`${BASE}/services/status`} />
     </div>
 
     <!-- Filter -->

@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
-import { probe, type Status } from '../lib/service-probe';
+import { fetchStatusRound, probe, type Status } from '../lib/service-probe';
 
 type ServiceInfo = {
     title: string;
@@ -24,10 +24,10 @@ const overallConfig: Record<Overall, { dot: string; ping: string | null }> = {
         dot: 'bg-emerald-600 dark:bg-emerald-400',
         ping: null,
     },
-    // Probes that only confirmed reachability (no-cors fallback when the proxy is
-    // unavailable) — reachable but HTTP status unverified. Mirrors the detailed
-    // status page's distinct "reachable" bucket so the pill never claims
-    // "operational" for unverified results.
+    // Probes that only confirmed reachability (the browser fallback when the
+    // status service has no result): reachable, HTTP status unverified. Mirrors
+    // the detailed status page's distinct "reachable" bucket so the pill never
+    // claims "operational" for unverified results.
     reachable: {
         dot: 'bg-sky-600 dark:bg-sky-400',
         ping: null,
@@ -49,6 +49,7 @@ export default function ServiceStatusSummary({ services, href }: { services: Ser
     // markup (no hydration mismatch) and is the no-JS fallback.
     const [hydrated, setHydrated] = useState(false);
     const cancelledRef = useRef(false);
+    const refreshRef = useRef(0);
 
     const checkAll = useCallback(async () => {
         setStatuses(prev => {
@@ -56,16 +57,18 @@ export default function ServiceStatusSummary({ services, href }: { services: Ser
             services.forEach(s => next.set(s.slug, 'checking'));
             return next;
         });
+        const refresh = ++refreshRef.current;
+        const round = fetchStatusRound();
         for (const service of services) {
-            probe(service.website).then(result => {
-                if (cancelledRef.current) return;
+            probe(service, round).then(result => {
+                // A slow browser fallback from an earlier refresh must not overwrite a newer result.
+                if (cancelledRef.current || refresh !== refreshRef.current) return;
                 setStatuses(prev => {
                     const next = new Map(prev);
                     next.set(service.slug, result.status);
                     return next;
                 });
             });
-            await new Promise(r => setTimeout(r, 100));
         }
     }, [services]);
 
